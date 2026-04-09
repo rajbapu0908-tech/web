@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - RentMyCookware</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Same navbar as index.html -->
+    <nav class="navbar">
+        <!-- Copy navbar from index.html -->
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="../index.html"><i class="fas fa-utensils"></i> RentMyCookware</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="products.html" class="nav-link active">Products</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="faq.html" class="nav-link">FAQ</a></li>
+                <li class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search cookware...">
+                    <i class="fas fa-search"></i>
+                </li>
+                <li class="auth-buttons">
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                    <a href="register.html" class="btn btn-primary">Sign Up</a>
+                </li>
+                <li class="cart-icon">
+                    <a href="cart.html"><i class="fas fa-shopping-cart"></i> <span id="cartCount">0</span></a>
+                </li>
+            </ul>
+            <div class="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <section class="products-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>All Cookware</h1>
+                <div class="filters">
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="Cookers">Cookers</option>
+                        <option value="Pans">Pans</option>
+                        <option value="Mixers">Mixers</option>
+                        <option value="Ovens">Ovens</option>
+                    </select>
+                    <select id="priceFilter">
+                        <option value="">All Prices</option>
+                        <option value="0-5">$0-5</option>
+                        <option value="5-10">$5-10</option>
+                        <option value="10+">$10+</option>
+                    </select>
+                    <select id="availabilityFilter">
+                        <option value="">All Availability</option>
+                        <option value="available">Available</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (same as index.html) -->
+    <footer class="footer">
+        <!-- Copy footer from index.html -->
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/cart.js"></script>
+    <script>
+        // Products page specific script
+        async function loadProductsPage() {
+            await loadProducts();
+            displayProducts(window.productsData);
+
+            // Filter functionality
+            document.getElementById('categoryFilter').addEventListener('change', applyFilters);
+            document.getElementById('priceFilter').addEventListener('change', applyFilters);
+            document.getElementById('availabilityFilter').addEventListener('change', applyFilters);
+        }
+
+        function displayProducts(products) {
+            const container = document.getElementById('productsGrid');
+            container.innerHTML = products.map(product => `
+                <div class="product-card" onclick="viewProduct(${product.id})">
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <div class="product-price">$${product.pricePerDay}/day</div>
+                        <div class="product-category">${product.category}</div>
+                        <div class="product-availability">
+                            <i class="fas fa-circle ${product.available ? 'available' : 'unavailable'}"></i>
+                            ${product.available ? 'Available' : 'Unavailable'}
+                        </div>
+                        <button class="rent-btn" onclick="event.stopPropagation(); addToCartQuick(${product.id})" ${!product.available ? 'disabled' : ''}>
+                            Rent Now
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function applyFilters() {
+            const category = document.getElementById('categoryFilter').value;
+            const price = document.getElementById('priceFilter').value;
+            const availability = document.getElementById('availabilityFilter').value;
+
+            let filtered = window.productsData;
+
+            if (category) {
+                filtered = filtered.filter(p => p.category === category);
+            }
+
+            if (price) {
+                const [min, max] = price.split('-').map(Number);
+                if (price === '10+') {
+                    filtered = filtered.filter(p => p.pricePerDay >= 10);
+                } else {
+                    filtered = filtered.filter(p => p.pricePerDay >= min && p.pricePerDay <= max);
+                }
+            }
+
+            if (availability === 'available') {
+                filtered = filtered.filter(p => p.available);
+            }
+
+            displayProducts(filtered);
+        }
+
+        function addToCartQuick(productId) {
+            addToCart(productId, new Date(), new Date(Date.now() + 24 * 60 * 60 * 1000));
+        }
+
+        document.addEventListener('DOMContentLoaded', loadProductsPage);
+    </script>
+</body>
+
+</html>

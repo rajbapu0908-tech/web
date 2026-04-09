@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - RentMyCookware</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar (same as above) -->
+
+    <section class="product-detail">
+        <div class="container">
+            <div class="product-detail-grid">
+                <div class="product-images">
+                    <img id="mainImage" src="" alt="Product" class="main-product-image">
+                    <div class="thumbnail-gallery">
+                        <!-- Thumbnails will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="product-info-detail">
+                    <h1 id="productName"></h1>
+                    <div class="product-rating-detail" id="productRating"></div>
+                    <div class="product-price-detail" id="productPrice"></div>
+
+                    <div class="availability-status" id="availabilityStatus"></div>
+
+                    <div class="rental-duration">
+                        <h3>Rental Duration</h3>
+                        <div class="date-picker">
+                            <input type="date" id="startDate" required>
+                            <input type="date" id="endDate" required>
+                            <div id="rentalDays" class="rental-days">1 day</div>
+                        </div>
+                    </div>
+
+                    <div class="total-price" id="totalPrice"></div>
+
+                    <button class="rent-now-detail" id="rentButton">Add to Cart</button>
+
+                    <div class="product-features">
+                        <h3>Features</h3>
+                        <ul id="productFeatures"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-description">
+                <h2>Description</h2>
+                <p id="productDescription"></p>
+            </div>
+
+            <div class="reviews-section">
+                <h2>Reviews</h2>
+                <div id="reviewsList">
+                    <!-- Reviews will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="product-detail.js"></script>
+</body>
+
+</html>
