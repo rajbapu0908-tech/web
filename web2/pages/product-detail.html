@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - RentMyCookware</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="../index.html"><i class="fas fa-utensils"></i> RentMyCookware</a></div>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="products.html" class="nav-link active">Products</a></li>
+                <li class="auth-buttons" id="authArea"></li>
+                <li class="cart-icon"><a href="cart.html"><i class="fas fa-shopping-cart"></i> <span
+                            id="cartCount">0</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="product-detail checkout-page">
+        <div class="container">
+            <a href="products.html" class="btn btn-outline" style="margin-bottom: 20px;">&larr; Back to Products</a>
+            <div class="product-detail-grid">
+                <div class="product-images">
+                    <img id="mainImage" src="" alt="Product" class="main-product-image">
+                </div>
+                <div class="product-info-detail">
+                    <h1 id="productName">Loading...</h1>
+                    <div class="product-price-detail" id="productPrice"></div>
+                    <div class="availability-status" id="availabilityStatus" style="margin-bottom: 20px;"></div>
+
+                    <div class="rental-duration"
+                        style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                        <h3 style="margin-bottom: 15px;">Rental Duration</h3>
+                        <div class="date-picker">
+                            <div>
+                                <label style="display:block; margin-bottom:5px;">Start Date</label>
+                                <input type="date" id="startDate" class="form-group input"
+                                    style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;"
+                                    required>
+                            </div>
+                            <div>
+                                <label style="display:block; margin-bottom:5px;">End Date</label>
+                                <input type="date" id="endDate" class="form-group input"
+                                    style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;"
+                                    required>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px; font-weight: bold;">
+                            Total Days: <span id="rentalDays" class="rental-days">1</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary rent-now-detail" id="rentButton"
+                        style="width: 100%; margin-top: 20px;">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/product-detail.js"></script>
+</body>
+
+</html>

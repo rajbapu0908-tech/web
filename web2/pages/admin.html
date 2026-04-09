@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - RentMyCookware</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="../index.html">RentMyCookware Admin</a></div>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Exit Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+    <section class="admin-panel" style="padding-top: 100px;">
+        <div class="container">
+            <h1>Admin Dashboard</h1>
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="showTab('products')">Products</button>
+                <button class="tab-btn" onclick="showTab('orders')">Orders (Coming Soon)</button>
+            </div>
+            <div id="products" class="tab-content active">
+                <h2 style="margin-bottom: 20px;">Add New Product</h2>
+                <form id="addProductForm"
+                    style="display: grid; gap: 15px; background: white; padding: 20px; border-radius: 10px; margin-bottom: 40px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <input type="text" id="productName" class="form-group input"
+                        style="padding: 10px; border: 1px solid #ccc; border-radius: 5px;" placeholder="Product Name"
+                        required>
+                    <input type="number" id="productPrice" class="form-group input"
+                        style="padding: 10px; border: 1px solid #ccc; border-radius: 5px;" placeholder="Price per day"
+                        step="0.01" required>
+                    <input type="text" id="productCategory" class="form-group input"
+                        style="padding: 10px; border: 1px solid #ccc; border-radius: 5px;" placeholder="Category"
+                        required>
+                    <input type="url" id="productImage" class="form-group input"
+                        style="padding: 10px; border: 1px solid #ccc; border-radius: 5px;" placeholder="Image URL"
+                        required>
+                    <select id="productAvailable" class="form-group input"
+                        style="padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                        <option value="true">Available</option>
+                        <option value="false">Unavailable</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">Add Product</button>
+                </form>
+                <h2>Current Products</h2>
+                <div id="productsList"></div>
+            </div>
+        </div>
+    </section>
+    <script src="../js/main.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+
+</html>

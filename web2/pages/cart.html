@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - RentMyCookware</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="../index.html"><i class="fas fa-utensils"></i> RentMyCookware</a></div>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="products.html" class="nav-link">Products</a></li>
+                <li class="auth-buttons" id="authArea"></li>
+                <li class="cart-icon"><a href="cart.html"><i class="fas fa-shopping-cart"></i> <span
+                            id="cartCount">0</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="checkout-page">
+        <div class="container">
+            <h1>Your Cart</h1>
+            <div class="checkout-grid">
+                <div id="cartItems" class="cart-items">
+                </div>
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Total Items:</span><span id="totalItems">0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Total Rental Days:</span><span id="totalDays">0</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Grand Total:</span><span id="grandTotal">$0.00</span>
+                    </div>
+                    <a href="checkout.html" class="btn btn-primary btn-large checkout-btn"
+                        style="display: block; text-align: center;">Proceed to Checkout</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', displayCart);
+    </script>
+</body>
+
+</html>

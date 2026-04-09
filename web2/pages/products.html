@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - RentMyCookware</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="../index.html"><i class="fas fa-utensils"></i> RentMyCookware</a></div>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="products.html" class="nav-link active">Products</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search cookware...">
+                    <i class="fas fa-search"></i>
+                </li>
+                <li class="auth-buttons" id="authArea"></li>
+                <li class="cart-icon"><a href="cart.html"><i class="fas fa-shopping-cart"></i> <span
+                            id="cartCount">0</span></a></li>
+            </ul>
+            <div class="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <section class="products-page">
+        <div class="container">
+            <div class="page-header" style="padding-top: 50px;">
+                <h1>All Cookware</h1>
+                <div class="filters" style="margin-top: 20px; margin-bottom: 30px; display: flex; gap: 10px;">
+                    <select id="categoryFilter" class="form-group input">
+                        <option value="">All Categories</option>
+                        <option value="Cookers">Cookers</option>
+                        <option value="Pans">Pans</option>
+                        <option value="Mixers">Mixers</option>
+                        <option value="Ovens">Ovens</option>
+                    </select>
+                    <select id="availabilityFilter" class="form-group input">
+                        <option value="">All Availability</option>
+                        <option value="available">Available</option>
+                    </select>
+                </div>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/cart.js"></script>
+    <script>
+        async function loadProductsPage() {
+            await loadProducts();
+            displayProducts(window.productsData);
+
+            document.getElementById('categoryFilter').addEventListener('change', applyFilters);
+            document.getElementById('availabilityFilter').addEventListener('change', applyFilters);
+        }
+
+        function displayProducts(products) {
+            const container = document.getElementById('productsGrid');
+            container.innerHTML = products.map(product => `
+                <div class="product-card" onclick="viewProduct(${product.id})">
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <div class="product-price">$${product.pricePerDay}/day</div>
+                        <div class="product-category" style="color: #666; font-size: 0.9rem;">${product.category}</div>
+                        <div class="product-availability" style="margin-top: 10px;">
+                            <i class="fas fa-circle ${product.available ? 'available' : 'unavailable'}"></i>
+                            ${product.available ? 'Available' : 'Currently Unavailable'}
+                        </div>
+                        <button class="rent-btn" style="margin-top: 15px;"
+                            onclick="event.stopPropagation(); addToCartQuick(${product.id})"
+                            ${!product.available ? 'disabled style="background: #ccc;"' : ''}>
+                            Rent Now
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function applyFilters() {
+            const category = document.getElementById('categoryFilter').value;
+            const availability = document.getElementById('availabilityFilter').value;
+            let filtered = window.productsData;
+
+            if (category) filtered = filtered.filter(p => p.category === category);
+            if (availability === 'available') filtered = filtered.filter(p => p.available);
+
+            displayProducts(filtered);
+        }
+
+        function addToCartQuick(productId) {
+            addToCart(productId, new Date(), new Date(Date.now() + 86400000));
+        }
+
+        document.addEventListener('DOMContentLoaded', loadProductsPage);
+    </script>
+</body>
+
+</html>
